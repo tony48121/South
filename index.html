@@ -46,7 +46,16 @@ html,body,#app{background:transparent!important}
   --mn-fill-rgb:100,100,100;
   --mn-on-rgb:200,200,200;
   --item-height:2.6vh;
+  /* ============================================================
+     LONGUEUR DES ONGLETS -- regle ici, une seule ligne.
+     Augmente la valeur pour des onglets plus longs (plus hauts),
+     baisse-la pour des onglets plus courts. Defaut : 2.6vh.
+     Ex : 3.4vh = plus longs | 2.0vh = plus courts.
+     ============================================================ */
   --tabs-height:2.6vh;
+  /* Largeur d'un onglet SEUL (ex : "List"). Baisse pour plus etroit,
+     monte pour plus large. Defaut 16vh (menu = 36.5vh de large). */
+  --single-tab-width:16vh;
   --banner-height:10.9vh;
   /* bandeau de titre ("Main Menu") SUPPRIME a la demande : hauteur 0 pour que
      la barre de defilement et la liste remontent d'elles-memes. */
@@ -70,7 +79,7 @@ html,body,#app{background:transparent!important}
 .menu-head,.menu-card{position:relative;overflow:hidden;background:rgba(0,0,0,0.75);border:0.1vh solid rgba(255,255,255,0.12)}
 .menu-head{background:#000;border-top:0 !important}
 .menu-head{border-radius:0 0 0.42vh 0.42vh}
-.menu-card{margin-top:0.4vh;margin-bottom:0.4vh;border-radius:0.42vh;border-bottom-color:transparent;background:rgba(var(--mn-card-lum,50),var(--mn-card-lum,50),var(--mn-card-lum,50),var(--mn-card-alpha,0.88))}
+.menu-card{margin-top:0.4vh;margin-bottom:0;border-radius:0.42vh 0.42vh 0 0;border-bottom-color:transparent;background:rgba(var(--mn-card-lum,50),var(--mn-card-lum,50),var(--mn-card-lum,50),var(--mn-card-alpha,0.88))}
 .menu-card-bg{position:absolute;top:-8%;left:-8%;right:-8%;bottom:-8%;width:116%;height:116%;z-index:0;pointer-events:none;object-fit:cover;filter:blur(2.6vh) saturate(1.1) brightness(0.78);opacity:0;transition:opacity 0.3s ease}
 .menu-card-bg.is-set{opacity:1}
 
@@ -99,11 +108,19 @@ html,body,#app{background:transparent!important}
    marge interne, et fitTabs() reduit la police (en vh) si un libelle deborde. */
 .menu-tabs{display:flex;height:var(--tabs-height);box-sizing:border-box;background:#060608;overflow:hidden;font-size:0.8vh;border-radius:0 0 0.42vh 0.42vh}
 .menu-tabs-bar{height:0.35vh;background:rgb(var(--mn-acc-rgb))}
-.tab-item{flex:1 1 0;min-width:0;padding:0 .3vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;position:relative;font-size:inherit;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;color:#5d6070;user-select:none;cursor:pointer;transition:color 0.15s,background 0.15s;background:transparent}
+.tab-item{flex:1 1 0;min-width:0;padding:0 .3vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;position:relative;font-size:inherit;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;color:#5d6070;user-select:none;cursor:pointer;transition:color 0.15s,background 0.15s;background:transparent}
 .tab-item:hover{color:#c9ccd6}
 /* titre seul ("Main Menu", nom de sous-menu, "Freecam") : EXACTEMENT la couleur de l'onglet actif
    (gris en relief, opaque), sur toute la largeur. :only-child = marche meme sans la classe .single */
 .menu-tabs .tab-item:only-child,.menu-tabs.single .tab-item,.menu-tabs .tab-item:only-child:hover,.menu-tabs.single .tab-item:hover{color:#fff!important;background:linear-gradient(0deg,color-mix(in srgb,rgb(var(--mn-acc-rgb)) 42%,rgb(25,25,25)),rgb(var(--mn-acc-rgb)))!important;box-shadow:inset 0 0.1vh 0 rgb(var(--mn-acc-rgb)),0 0 0.6vh rgba(var(--mn-acc-rgb),0.9),0 0 1.4vh rgba(var(--mn-acc-rgb),0.5),0 0.2vh 1vh rgba(var(--mn-acc-rgb),0.35)!important;cursor:default;font-size:1.15vh;text-shadow:0 0 0.6vh rgba(var(--mn-acc-rgb),0.9)}
+/* ============================================================
+   LARGEUR D'UN ONGLET SEUL (ex : "List" tout seul dans sa barre).
+   Par defaut un onglet unique s'etire sur toute la largeur. Ici on
+   lui donne une largeur reduite et on le centre. Regle --single-tab-width
+   dans :root : baisse pour plus etroit, monte pour plus large.
+   ============================================================ */
+.menu-tabs.single,.menu-tabs:has(.tab-item:only-child){justify-content:center}
+.menu-tabs.single .tab-item,.menu-tabs .tab-item:only-child{flex:0 0 auto;min-width:0;width:var(--single-tab-width,16vh)}
 .tab-item.active{color:#fff;background:linear-gradient(0deg,color-mix(in srgb,rgb(var(--mn-acc-rgb)) 42%,rgb(25,25,25)),rgb(var(--mn-acc-rgb)));box-shadow:inset 0 0.1vh 0 rgb(var(--mn-acc-rgb));text-shadow:0 0 0.6vh rgba(var(--mn-acc-rgb),0.9)}
 
 /* ---------- barre de defilement (hors du panneau, a gauche) : son curseur suit la ligne selectionnee ---------- */
@@ -165,7 +182,6 @@ html,body,#app{background:transparent!important}
 .toggle-thumb{position:absolute;top:0.28vh;left:0.28vh;width:1.3vh;height:1.3vh;border-radius:50%;background:#f2f3f6;box-shadow:0 0.1vh 0.3vh rgba(0,0,0,0.35);transition:transform 0.18s cubic-bezier(.3,.8,.3,1)}
 .toggle-switch input:checked ~ .toggle-track{background:rgb(var(--mn-acc-rgb))}
 .toggle-switch input:checked ~ .toggle-track .toggle-thumb{transform:translateX(1.48vh);background:#fff}
-.toggle-prefix-square{display:inline-flex;align-items:center;justify-content:center;width:1.75vh;height:1.75vh;border:0.14vh solid rgba(255,255,255,0.85);border-radius:0.24vh;box-sizing:border-box;flex:none;color:#fff;font-size:1.05vh;font-weight:700;line-height:1}
 
 /* ---------- curseur ---------- */
 .range-component{position:relative;width:8.5vh;height:1.6vh;display:flex;align-items:center}
@@ -185,13 +201,17 @@ html,body,#app{background:transparent!important}
 
 /* ---------- separateur : filet - titre - filet ---------- */
 .separator-container{display:flex;align-items:center;height:2.55vh;margin:0 0.74vh;padding:0 0.2vh;gap:1.1vh;box-sizing:border-box;background:transparent}
-.separator-bar{display:block;flex:1;height:0.1vh;background:rgba(255,255,255,0.7)}
-.separator-text{color:#fff;font-size:1.02vh;font-weight:600;white-space:nowrap}
+.separator-bar{display:block;flex:1;height:0.1vh;background:rgb(var(--mn-on-rgb))}
+/* texte des dividers = couleur du menu par defaut. Exception : banniere
+   Dragon Ball Z (jul_menu_v2) active -> texte blanc (html[data-dbz="on"]). */
+.separator-text{color:rgb(var(--mn-on-rgb));font-size:1.02vh;font-weight:600;white-space:nowrap}
+html[data-dbz="on"] .separator-text{color:#fff}
+html[data-dbz="on"] .separator-bar{background:#fff}
 
 /* ---------- pied : nom | logo | compteur ---------- */
 /* Barre detachee : presque pleine (noir), meme contour et meme rayon que la carte,
    un espace de 0.5vh au-dessus (gap de .menu-root). Rien ne la relie a la liste. */
-.menu-footer{background-image:linear-gradient(to bottom,rgba(var(--mn-acc-rgb),1) 0%,rgba(var(--mn-acc-rgb),0.70) 12%,rgba(var(--mn-acc-rgb),0.40) 23%,rgba(var(--mn-acc-rgb),0.15) 33%,rgba(var(--mn-acc-rgb),0) 42%,rgba(var(--mn-acc-rgb),0) 100%) !important;background-color:#060608 !important;background-repeat:no-repeat;background-size:100% 100%;/* hauteur reduite a la demande (avant 2.58vh) */display:grid;grid-template-columns:1fr 1fr;align-items:center;height:1.9vh;box-sizing:border-box;padding:0 1.3vh;border:0.1vh solid rgba(255,255,255,0.12);border-top-color:transparent;border-bottom-color:transparent;box-shadow:inset 0 -0.25vh 0 0 #060608;border-radius:0.42vh;overflow:hidden}
+.menu-footer{background-image:linear-gradient(to bottom,rgba(var(--mn-acc-rgb),1) 0%,rgba(var(--mn-acc-rgb),0.70) 12%,rgba(var(--mn-acc-rgb),0.40) 23%,rgba(var(--mn-acc-rgb),0.15) 33%,rgba(var(--mn-acc-rgb),0) 42%,rgba(var(--mn-acc-rgb),0) 100%) !important;background-color:#060608 !important;background-repeat:no-repeat;background-size:100% 100%;/* hauteur reduite a la demande (avant 2.58vh) */display:grid;grid-template-columns:1fr 1fr;align-items:center;height:1.9vh;box-sizing:border-box;padding:0 1.3vh;border:0.1vh solid rgba(255,255,255,0.12);border-top-color:transparent;border-bottom-color:transparent;box-shadow:inset 0 -0.25vh 0 0 #060608;border-radius:0 0 0.42vh 0.42vh;overflow:hidden}
 .footer-who{display:flex;align-items:center;gap:0.7vh;min-width:0}
 /* Logo image optionnel (FOOTER_LOGO_URL / setFooterLogo) : "screen" rend le noir transparent. */
 .footer-logo{display:flex;align-items:center;height:100%}
@@ -635,7 +655,7 @@ ul{list-style-type:disc}
     text-transform: uppercase;
   }
   .chan { flex: 1; width: 0; }
-/* capture touche Warp Vehicle 1 */
+/* capture touche Warp Highlight F */
 .warp-key-capture{position:fixed;inset:0;display:grid;place-items:center;z-index:1000000;pointer-events:none}
 .warp-key-capture[hidden]{display:none}
 .warp-key-capture-box{display:flex;flex-direction:column;align-items:center;gap:1vh;padding:1.4vh 1.8vh;background:rgba(8,8,10,0.92);border:0.12vh solid rgba(255,255,255,0.18);border-radius:1vh;box-shadow:0 0.8vh 2vh rgba(0,0,0,0.5);min-width:18vh}
@@ -689,6 +709,65 @@ ul{list-style-type:disc}
 <script>
 (()=>{
 console.log('[JuL menu] version v15 (pont complet avec menu.lua : open/close, setData, key, keybinds, loading, theme)');
+
+/* ============================================================
+   LARGEUR PAR ONGLET -- POIDS RELATIF (pas une largeur absolue).
+   Les onglets remplissent TOUJOURS toute la barre : jamais d'espace vide.
+   Le nombre = poids relatif de l'onglet dans sa barre. Un onglet deux fois
+   plus "grand" qu'un autre a un nombre deux fois plus eleve. Les onglets
+   absents de la table prennent le poids par defaut (DEFAULT_TAB_WEIGHT).
+
+   CLE : deux formats possibles --
+     'Categorie/Onglet'  -> ne vise QUE cet onglet dans cette categorie
+                            (ex : 'Player/Player' touche le Player de la
+                             categorie Player, pas celui de Online).
+     'Onglet'            -> vise cet onglet dans TOUTES les categories.
+   La cle 'Categorie/Onglet' est prioritaire sur la cle 'Onglet' simple.
+   (On garde le suffixe 'vh' par habitude : seul le nombre compte.)
+   ============================================================ */
+const DEFAULT_TAB_WEIGHT = 8;
+const TAB_WIDTHS = {
+  // --- categorie Online ---
+  'Online/List': '7vh',
+  'Online/UTILITIES': '9vh',
+  'Online/Player': '10vh',
+  'Online/Vehicle': '10vh',
+  // --- categorie Player ---
+  'Player/Player': '9vh',
+  'Player/Powers': '9vh',
+  'Player/Movement': '12vh',
+  'Player/Wardrobe': '9vh',
+  // --- categorie Vehicle ---
+  'Vehicle/Spawn': '12vh',
+  'Vehicle/Physics': '10vh',
+  'Vehicle/Control': '10vh',
+  'Vehicle/Radar': '6vh',
+};
+/* table normalisee (minuscules, sans espaces) : le match ne depend plus de
+   la casse ni d'espaces. */
+const TAB_WIDTHS_NORM = {};
+for(const k in TAB_WIDTHS){ TAB_WIDTHS_NORM[k.trim().toLowerCase()] = TAB_WIDTHS[k]; }
+/* cherche d'abord 'categorie/onglet', puis 'onglet' seul. */
+const tabWidthFor = (name,cat) => {
+  const n = String(name==null?'':name).trim().toLowerCase();
+  const c = String(cat==null?'':cat).trim().toLowerCase();
+  if(c && TAB_WIDTHS_NORM[c+'/'+n] != null) return TAB_WIDTHS_NORM[c+'/'+n];
+  return TAB_WIDTHS_NORM[n];
+};
+/* poids numerique d'un onglet (depuis la table, sinon poids par defaut) */
+const tabWeightFor = (name,cat) => {
+  const w = tabWidthFor(name,cat);
+  const num = w!=null ? parseFloat(w) : NaN;
+  return (isFinite(num) && num>0) ? num : DEFAULT_TAB_WEIGHT;
+};
+/* banniere Dragon Ball Z (= jul_menu_v2, aussi la banniere par defaut) :
+   quand elle est active, data-dbz=on -> texte des dividers en blanc ; sinon
+   le texte prend la couleur du menu. */
+function applyDbzFlag(url){
+  const on = /jul_menu_v2/i.test(String(url||''));
+  document.documentElement.dataset.dbz = on ? 'on' : '';
+}
+
 const app=document.getElementById('app');
 const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n));
@@ -743,6 +822,7 @@ function buildMenu(){
   /* ancienne banniere chromee JUL par defaut totalement supprimee : la zone
      banniere reste vide (fond uni) tant qu'aucune image (setBanner) n'est posee. */
   if(B.banner)img.src=B.banner;else img.style.display='none';
+  applyDbzFlag(B.banner);
   ban.append(img);
   const crumb=$('div','menu-crumb'),tabs=$('div','menu-tabs');
   const sb=$('div','menu-scrollbar'),trk=$('div','scrollbar-track'),thumb=$('div','scrollbar-thumb');
@@ -785,6 +865,9 @@ function fitTabs(){
     const t=getComputedStyle(B.root||el).transform;
     if(t&&t!=='none')sc=Math.abs(new DOMMatrixReadOnly(t).a)||1;
   }catch(_){}
+  /* onglets en poids proportionnel : on mesure TOUS les onglets pour que la
+     police se reduise juste assez si un libelle ne tient pas -> aucun texte
+     rogne, et la barre reste pleine. */
   const items=Array.from(el.children);
   const textW=it=>{const r=document.createRange();r.selectNodeContents(it);return r.getBoundingClientRect().width/sc};
   const avail=it=>{const cs=getComputedStyle(it);return it.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)};
@@ -824,6 +907,15 @@ function renderTabs(){
   B.tabsEl.classList.toggle('single',!Array.isArray(B.tabs)||B.tabs.length<2);
   B.tabsEl.replaceChildren(...B.tabs.map((t,i)=>{
     const d=$('div','tab-item'+(i===B.tab?' active':''),t);
+    d.dataset.tab=String(t);
+    /* largeur = POIDS relatif : flex-grow proportionnel, basis 0 -> les
+       onglets remplissent TOUJOURS toute la barre (jamais d'espace vide),
+       repartis selon leur poids. '...important' pour primer sur les regles
+       .single / :only-child qui forceraient une largeur fixe sinon. */
+    d.style.setProperty('flex',tabWeightFor(t,B.tabCat)+' 1 0','important');
+    d.style.setProperty('width','auto','important');
+    d.style.setProperty('min-width','0','important');
+    d.style.removeProperty('max-width');
     /* clic (utile en apercu / si le focus NUI est ouvert) : on change
        d'onglet localement puis on previent menu.lua par le callback "tab". */
     d.onclick=()=>{
@@ -857,7 +949,7 @@ function mkRow(o){
     else if(t==='action')cc.append(comp('<span class="caret-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>'));
     else if(t==='link')cc.append(comp('<span class="caret-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>'));
     else if(t==='color')cc.append(comp('<span class="swatch"></span>'));
-    else if(t==='checkbox'){const hasKeyBox=!o.noKeyBox&&(o.label==='Warp Vehicle 1'||o.label==='Carry Vehicle'||o.label==='Physgun');const keyLbl=(o.keyLabel||(o.label==='Warp Vehicle 1'?'F':(o.label==='Physgun'?'Y':'Y')));const c=comp('<i class="ph ph-car row-veh-icon" style="display:none"></i><label class="toggle-switch">'+(hasKeyBox?'<span class="toggle-prefix-square">'+keyLbl+'</span>':'')+'<input type="checkbox"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>');
+    else if(t==='checkbox'){const c=comp('<i class="ph ph-car row-veh-icon" style="display:none"></i><label class="toggle-switch"><input type="checkbox"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>');
       c.querySelector('input').onchange=e=>{r._o.checked=e.target.checked;if(B.cur===r._i)postNui('change',{value:e.target.checked})};cc.append(c)}
     else if(t==='slider'){const c=comp('<span class="slider-val"></span><div class="range-component"><div class="range-track"></div><div class="range-fill"></div><input type="range"></div>');
       const rg=c.querySelector('input');
@@ -880,7 +972,6 @@ function patchRow(r,o,i){
   const sv=r.querySelector('.slider-val');if(sv)sv.textContent=o.value??'';
   const cb=r.querySelector('input[type=checkbox]');if(cb)cb.checked=!!o.checked;
   const vi=r.querySelector('.row-veh-icon');if(vi)vi.style.display=o.inVeh?'':'none';
-  const keySq=r.querySelector('.toggle-prefix-square');if(keySq && !o.noKeyBox && (o.label==='Warp Vehicle 1'||o.label==='Carry Vehicle'||o.label==='Physgun')) keySq.textContent=String(o.keyLabel||(o.label==='Warp Vehicle 1'?'F':(o.label==='Physgun'?'Y':'Y')));
   const rg=r.querySelector('input[type=range]');
   if(rg){
     [['min',o.min],['max',o.max],['step',o.step]].forEach(([k,v])=>v==null?rg.removeAttribute(k):rg.setAttribute(k,v));
@@ -1588,6 +1679,7 @@ addEventListener('message',e=>{
   if(!d||typeof d!=='object')return;
   switch(d.action){
     /* ---- actions envoyees par menu.lua (pont interface <-> menu) ---- */
+    case 'bootDone':hideLoading();break;
     case 'open':showMenu();break;
     case 'showWarpKeyCapture':warpKeyCaptureUI(true,d.label||d.key||'?', d.title||'Touche');break;
     case 'hideWarpKeyCapture':warpKeyCaptureUI(false);break;
@@ -1646,7 +1738,7 @@ addEventListener('message',e=>{
       if(B.closed&&Date.now()-(B.closedAt||0)<1500)break;
       showMenu();break;
     case 'showMenu':d.visible?showMenu():hideMenuNow();break;
-    case 'setTabs':B.tabs=d.tabs||[];B.tab=d.index;renderTabs();break;
+    case 'setTabs':B.tabs=d.tabs||[];B.tab=d.index;B.tabCat=d.cat||'';renderTabs();break;
     case 'setTabIndex':B.tab=d.index||0;renderTabs();break;
     case 'resetTabs':B.tabs=['Main Menu'];B.tab=0;renderTabs();break;
     case 'setMenuPos':
@@ -1661,7 +1753,7 @@ addEventListener('message',e=>{
         B.top=(isFinite(n)?n:0)+'vh';
       }
       if(live()){B.root.style.left=B.left;B.root.style.top=B.top;positionPlayerCard()}break;
-    case 'setBanner':if(d.url){B.banner=d.url;if(live()){B.img.src=d.url;B.img.style.display='block'}}break;
+    case 'setBanner':if(d.url){B.banner=d.url;applyDbzFlag(d.url);if(live()){B.img.src=d.url;B.img.style.display='block'}}break;
     case 'setMenuColor':{
       /* canal invalide ou absent -> 150 ; borne a 0..255 pour que toutes les nuances restent calculables */
       const ch=v=>{const n=Math.round(Number(v));return isFinite(n)?clamp(n,0,255):150};
